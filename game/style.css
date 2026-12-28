@@ -1,0 +1,50 @@
+/* Granite & Gold — page shell. The whole rink is drawn on the canvas; this
+   file only centres it on a deep arena backdrop and scales it to the window
+   while keeping the 16:9 sheet intact. No web fonts, no network requests. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 620px at 50% -10%, #2b4a73 0%, rgba(43, 74, 115, 0) 60%),
+    radial-gradient(900px 700px at 85% 115%, #17304f 0%, rgba(23, 48, 79, 0) 55%),
+    linear-gradient(160deg, #0a1626 0%, #0d1f38 55%, #081120 100%);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #eaf2fb;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+#rink {
+  width: min(1280px, 98vw, calc(96vh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 14px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.62),
+    0 4px 18px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(160, 200, 240, 0.22);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#fallback {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(220, 235, 250, 0.55);
+}
